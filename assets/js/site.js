@@ -55,9 +55,10 @@
 
   /* 문의 폼: 종류 탭 */
   const form = $('#inquiry');
-  const labels = { estimate: '견적 문의 보내기', sample: '샘플 신청 보내기', branch: '지사 모집 문의 보내기' };
+  const submitLabel = $('[data-submit-label]', form);
+  const labels = { estimate: submitLabel.dataset.estimate, sample: submitLabel.dataset.sample, branch: submitLabel.dataset.branch };
   const setType = (type) => {
-    if (!labels[type]) return;
+    if (!(type in labels)) return;
     form.elements.type.value = type;
     $$('.tabs button', form).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.type === type)));
     $$('[data-for]', form).forEach((f) => {
@@ -118,7 +119,7 @@
     more.addEventListener('click', () => {
       const open = body.classList.toggle('is-clamped') === false;
       more.setAttribute('aria-expanded', String(open));
-      $('span', more).textContent = open ? '접기' : '브랜드 이야기 보기';
+      $('span', more).textContent = open ? more.dataset.less : more.dataset.more;
     });
   }
 
