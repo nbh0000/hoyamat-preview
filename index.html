@@ -388,6 +388,7 @@
       <div class="tabs" role="tablist" aria-label="문의 종류">
         <button type="button" role="tab" aria-selected="true" data-type="estimate">견적 문의</button>
         <button type="button" role="tab" aria-selected="false" data-type="sample">샘플 신청</button>
+        <button type="button" role="tab" aria-selected="false" data-type="branch">지사 모집</button>
       </div>
       <input type="hidden" name="type" value="estimate">
       <div class="hp" aria-hidden="true"><label>홈페이지<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -402,8 +403,8 @@
           <input class="input num" id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
           <p class="field__error" data-err="phone" role="alert"></p>
         </div>
-        <div class="field" data-for="estimate">
-          <label for="fRegion">시공 지역</label>
+        <div class="field" data-for="estimate branch">
+          <label for="fRegion" data-label-estimate="시공 지역" data-label-branch="희망 지역">시공 지역</label>
           <input class="input" id="fRegion" name="region" type="text" autocomplete="address-level2" placeholder="예: 경기 광명시">
         </div>
         <div class="field" data-for="estimate">
@@ -422,7 +423,7 @@
             <option value="">선택 안 함</option>
             <option>1.4T</option><option>2.2T</option>          </select>
         </div>
-                <div class="field" data-for="sample" hidden>
+                <div class="field" data-for="sample branch" hidden>
           <label for="fEmail">이메일</label>
           <input class="input" id="fEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="name@example.com">
           <p class="field__error" data-err="email" role="alert"></p>
