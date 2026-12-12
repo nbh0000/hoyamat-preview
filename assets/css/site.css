@@ -522,3 +522,5 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; 
 .brand-ico { width: 24px; height: 24px; border-radius: 6px; object-fit: contain; }
 .links a .brand-ico { width: 28px; height: 28px; }
 .dock__ico .brand-ico { width: 26px; height: 26px; }
+.brand-ico--glyph { width: 20px; height: 20px; border-radius: 0; }
+.dock__sub, .btn--kakao { background: #fee500; }
