@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
-<link rel="stylesheet" href="assets/css/site.css?v=1797064996">
+<link rel="stylesheet" href="assets/css/site.css?v=1797068584">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"호야매트","description":"슬개골 수술을 겪은 반려견 호야를 생각하며 만든 반려동물 논슬립 TPU 매트. 집 구조에 맞춰 재단해 시공합니다.","address":"경기도 광명시 기아로 166, 1층(소하동)","sameAs":["https://www.instagram.com/hoya_mat","https://m.blog.naver.com/hoya_mat","http://pf.kakao.com/_xozmxmX"]}</script>
 <script>(() => { const f = window.fetch; window.fetch = (u, o) => String(u).includes('api/inquiry.php')
   ? Promise.resolve(new Response(JSON.stringify({ ok: true, message: '미리보기 화면이라 실제로 접수되지는 않습니다.' }), { headers: { 'Content-Type': 'application/json' } }))
@@ -116,31 +116,33 @@
 <!-- 2 + 4. ABOUT 과 제품소개: 한 섹션 안에 패널 두 개 -->
 <section class="about" id="about">
   <div class="wrap">
-    <div class="about__band reveal">
-      <div class="about__text">
-        <h2>ABOUT 호야매트</h2>
-                <a class="btn btn--line btn--sm" href="#products">제품 보기<i class="ph ph-caret-right" aria-hidden="true"></i></a>
-      </div>
-      <figure class="about__photo"><img src="assets/img/stack.webp?v=1797057811" alt="겹쳐 놓은 호야매트" width="1280" height="960" loading="lazy"></figure>
-      <ul class="feats">
-                <li class="feat">
-          <i class="ph ph-paw-print" aria-hidden="true"></i>
-          <h3>뛰어난 논슬립 기능</h3>
-                  </li>
-                <li class="feat">
-          <i class="ph ph-speaker-simple-slash" aria-hidden="true"></i>
-          <h3>층간소음 방지</h3>
-                  </li>
-                <li class="feat">
-          <i class="ph ph-shield-check" aria-hidden="true"></i>
-          <h3>안전한 일상생활</h3>
-                  </li>
-                <li class="feat">
-          <i class="ph ph-ruler" aria-hidden="true"></i>
-          <h3>꼼꼼한 맞춤 시공</h3>
-                  </li>
-              </ul>
-    </div>
+    <h2 class="abt__title reveal">ABOUT 호야매트</h2>
+        <ul class="abt">
+            <li class="abt__item reveal" data-d="0">
+        <img class="abt__photo" src="assets/img/feat-interior.webp?v=1797068727" alt="" width="640" height="640" loading="lazy">        <h3>깔끔한 인테리어</h3>
+        <p>심플하고 세련된 디자인으로<br>
+집안에 분위기를 더해줍니다.</p>      </li>
+            <li class="abt__item reveal" data-d="1">
+        <img class="abt__photo" src="assets/img/feat-clean.webp?v=1797068727" alt="" width="640" height="640" loading="lazy">        <h3>이물질 방지</h3>
+        <p>틈이 없는 밀착 시공으로<br>
+이물질을 방지합니다.</p>      </li>
+            <li class="abt__item reveal" data-d="2">
+        <img class="abt__photo" src="assets/img/feat-safe.webp?v=1797014740" alt="" width="640" height="640" loading="lazy">        <h3>안전한 일상생활</h3>
+        <p>TPU 소재를 사용하여<br>
+유해 물질로부터 안전합니다.</p>      </li>
+            <li class="abt__item reveal" data-d="0">
+        <img class="abt__photo" src="assets/img/feat-nonslip.webp?v=1797014740" alt="" width="640" height="640" loading="lazy">        <h3>뛰어난 논슬립 기능</h3>
+        <p>고강도 논슬립 소재를 사용하여<br>
+미끄럼 방지에 탁월합니다.</p>      </li>
+            <li class="abt__item reveal" data-d="1">
+        <img class="abt__photo" src="assets/img/feat-noise.webp?v=1797014740" alt="" width="640" height="640" loading="lazy">        <h3>층간소음 방지</h3>
+        <p>검증된 소재를 사용하여<br>
+층간소음 문제를 해결해줍니다.</p>      </li>
+            <li class="abt__item reveal" data-d="2">
+        <img class="abt__photo" src="assets/img/feat-install.webp?v=1797014741" alt="" width="640" height="640" loading="lazy">        <h3>꼼꼼한 맞춤 시공</h3>
+        <p>상황별 맞춤 시공을 통해<br>
+빈틈없이 시공합니다.</p>      </li>
+          </ul>
     <div class="about__products" id="products">
       <div class="sec-head reveal">
         <h2>호야매트 제품소개</h2>
@@ -154,7 +156,7 @@
               </div>
               <div class="pcard__text">
                 <h3>토들 화이트</h3>
-                                <div class="grade">
+                <p class="pcard__desc">심플하고 모던한 디자인으로 깔끔한 분위기를 주는 컬러입니다.</p>                                <div class="grade">
                   <span class="grade__name">논슬립 프리미엄</span>
                   <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 3단계"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>                </div>
                                 <dl class="pcard__spec num">
@@ -168,7 +170,7 @@
               </div>
               <div class="pcard__text">
                 <h3>토들 아이보리</h3>
-                                <div class="grade">
+                <p class="pcard__desc">심플하고 따뜻한 디자인으로 차분한 분위기를 주는 컬러입니다.</p>                                <div class="grade">
                   <span class="grade__name">논슬립 프리미엄</span>
                   <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 3단계"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>                </div>
                                 <dl class="pcard__spec num">
@@ -182,7 +184,7 @@
               </div>
               <div class="pcard__text">
                 <h3>퓨어 그레이</h3>
-                                <div class="grade">
+                <p class="pcard__desc">심플하고 깔끔한 디자인으로 은은한 분위기를 주는 컬러입니다.</p>                                <div class="grade">
                   <span class="grade__name">논슬립 프리미엄</span>
                   <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 3단계"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>                </div>
                                 <dl class="pcard__spec num">
@@ -196,7 +198,7 @@
               </div>
               <div class="pcard__text">
                 <h3>소프트 브라운</h3>
-                                <div class="grade">
+                <p class="pcard__desc">따뜻하고 편안한 디자인으로 안락한 분위기를 주는 컬러입니다.</p>                                <div class="grade">
                   <span class="grade__name">논슬립 플러스</span>
                   <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 2단계"><i class="is-on"></i><i class="is-on"></i><i></i></span>                </div>
                                 <dl class="pcard__spec num">
@@ -210,7 +212,7 @@
               </div>
               <div class="pcard__text">
                 <h3>스노우그레인</h3>
-                                <div class="grade">
+                <p class="pcard__desc">세련되고 깔끔한 디자인으로 감각적인 분위기를 주는 컬러입니다.</p>                                <div class="grade">
                   <span class="grade__name">논슬립 베이직</span>
                   <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 1단계"><i class="is-on"></i><i></i><i></i></span>                </div>
                                 <dl class="pcard__spec num">
@@ -224,7 +226,7 @@
               </div>
               <div class="pcard__text">
                 <h3>화이트 마블</h3>
-                                <div class="grade">
+                <p class="pcard__desc">밝고 세련된 디자인으로 감각적인 분위기를 주는 컬러입니다.</p>                                <div class="grade">
                   <span class="grade__name">논슬립 베이직</span>
                   <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 1단계"><i class="is-on"></i><i></i><i></i></span>                </div>
                                 <dl class="pcard__spec num">
@@ -380,21 +382,18 @@
   <div class="wrap contact__in">
     <div class="contact__text reveal">
       <h2>호야매트 견적문의</h2>
-      <p class="lead">남겨주신 연락처로 확인 후 연락드립니다.</p>      <ul class="links">
-        <li><a href="http://pf.kakao.com/_xozmxmX" target="_blank" rel="noopener"><img class="brand-ico" src="assets/img/ico-kakao.svg?v=1797063592" alt="" width="24" height="24"><span>카카오톡 채널</span></a></li>                <li><a href="https://www.instagram.com/hoya_mat" target="_blank" rel="noopener"><img class="brand-ico" src="assets/img/ico-instagram.svg?v=1797062822" alt="" width="24" height="24"><span>인스타그램</span></a></li>        <li><a href="https://m.blog.naver.com/hoya_mat" target="_blank" rel="noopener"><img class="brand-ico" src="assets/img/ico-naverblog.png?v=1797062832" alt="" width="24" height="24"><span>네이버 블로그</span></a></li>      </ul>
-          </div>
+      <p class="lead">남겨주신 연락처로 확인 후 연락드립니다.</p>          </div>
 
     <form class="form reveal" data-d="1" id="inquiry" action="api/inquiry.php" method="post" novalidate>
       <div class="tabs" role="tablist" aria-label="문의 종류">
         <button type="button" role="tab" aria-selected="true" data-type="estimate">견적 문의</button>
         <button type="button" role="tab" aria-selected="false" data-type="sample">샘플 신청</button>
-        <button type="button" role="tab" aria-selected="false" data-type="branch">지사 모집</button>
       </div>
       <input type="hidden" name="type" value="estimate">
       <div class="hp" aria-hidden="true"><label>홈페이지<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="form__grid">
         <div class="field">
-          <label for="fName">이름 <em>필수</em></label>
+          <label for="fName">고객명 <em>필수</em></label>
           <input class="input" id="fName" name="name" type="text" autocomplete="name" required>
           <p class="field__error" data-err="name" role="alert"></p>
         </div>
@@ -403,27 +402,19 @@
           <input class="input num" id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
           <p class="field__error" data-err="phone" role="alert"></p>
         </div>
-        <div class="field" data-for="estimate branch">
-          <label for="fRegion" data-label-estimate="시공 지역" data-label-branch="희망 지역">시공 지역</label>
-          <input class="input" id="fRegion" name="region" type="text" autocomplete="address-level2" placeholder="예: 경기 광명시">
+        <div class="field" data-for="estimate">
+          <label for="fRegion">시공지역</label>
+          <input class="input" id="fRegion" name="region" type="text" autocomplete="address-level2" placeholder="예: 경기도 광명시">
         </div>
         <div class="field" data-for="estimate">
-          <label for="fArea">시공 면적</label>
-          <input class="input num" id="fArea" name="area" type="text" inputmode="decimal" placeholder="예: 10평">
+          <label for="fArea">평수</label>
+          <input class="input num" id="fArea" name="area" type="text" placeholder="예: 32평">
         </div>
-        <div class="field" data-for="estimate">
-          <label for="fProduct">제품</label>
-          <select class="input" id="fProduct" name="product">
-            <option value="">선택 안 함</option>
-            <option>토들 화이트</option><option>토들 아이보리</option><option>퓨어 그레이</option><option>소프트 브라운</option><option>스노우그레인</option><option>화이트 마블</option>          </select>
+        <div class="field field--wide" data-for="estimate">
+          <label for="fSpace">설치공간</label>
+          <input class="input" id="fSpace" name="space" type="text" placeholder="예: 거실, 주방, 복도, 아이방">
         </div>
-                <div class="field" data-for="estimate">
-          <label for="fThick">두께</label>
-          <select class="input num" id="fThick" name="thickness">
-            <option value="">선택 안 함</option>
-            <option>1.4T</option><option>2.2T</option>          </select>
-        </div>
-                <div class="field" data-for="sample branch" hidden>
+        <div class="field" data-for="sample" hidden>
           <label for="fEmail">이메일</label>
           <input class="input" id="fEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="name@example.com">
           <p class="field__error" data-err="email" role="alert"></p>
@@ -433,7 +424,7 @@
           <input class="input" id="fAddr" name="address" type="text" autocomplete="street-address">
           <p class="field__error" data-err="address" role="alert"></p>
         </div>
-        <div class="field field--wide">
+        <div class="field field--wide" data-for="sample" hidden>
           <label for="fMsg">문의 내용</label>
           <textarea class="input" id="fMsg" name="message" rows="3"></textarea>
         </div>
@@ -481,6 +472,6 @@
   <a href="#contact" data-form-type="estimate"><i class="ph ph-note-pencil" aria-hidden="true"></i>견적문의</a>
 </div>
 
-<script src="assets/js/site.js?v=1797064279" defer></script>
+<script src="assets/js/site.js?v=1797068584" defer></script>
 </body>
 </html>

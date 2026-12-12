@@ -567,3 +567,17 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; 
 .cert { padding-block: clamp(56px, 4vw + 32px, 96px); }
 .reviews, .faq { padding-block: clamp(56px, 4vw + 32px, 96px); }
 .est { padding-block: clamp(56px, 4vw + 32px, 96px); }
+
+/* ABOUT: 동그란 사진 + 이름 + 설명 (고객 참고 화면 기준) */
+.abt__title { text-align: center; font-size: var(--fs-h2, clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem)); }
+.abt__lead { text-align: center; margin-top: 8px; }
+.abt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px) clamp(12px, 3vw, 40px); margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; }
+.abt__item { display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; min-width: 0; }
+.abt__photo { width: min(100%, 240px); aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 50%; border: 1px solid var(--edge); margin-bottom: 10px; }
+.abt__item h3 { font-size: clamp(1rem, .95rem + .35vw, 1.1875rem); font-weight: 700; }
+.abt__item p { color: var(--ink-2); font-size: clamp(.8125rem, .78rem + .2vw, .9375rem); line-height: 1.6; text-wrap: balance; }
+@media (min-width: 768px) { .abt { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1600px) { .abt { grid-template-columns: repeat(6, minmax(0, 1fr)); } .abt__photo { width: min(100%, 200px); } }
+@media (max-width: 359px) { .abt__item p br { display: none; } }
+.pcard__desc { color: var(--ink-2); font-size: .9375rem; line-height: 1.6; max-width: 26em; text-wrap: pretty; }
+.contact__text { align-self: start; }

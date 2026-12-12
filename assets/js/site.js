@@ -154,9 +154,8 @@
     $('#calcSend').addEventListener('click', () => {
       const { py, n } = run();
       setType('estimate');
-      form.elements.area.value = `${py}평 (예상 ${n}장)`;
       const t = picked()?.dataset.label;
-      if (t && form.elements.thickness) form.elements.thickness.value = t;
+      form.elements.area.value = `${py}평${t ? `, ${t}` : ''} (예상 ${n}장)`;
       $('#contact').scrollIntoView();
       form.elements.name.focus({ preventScroll: true });
     });
