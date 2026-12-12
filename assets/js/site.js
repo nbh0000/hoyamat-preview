@@ -36,6 +36,23 @@
     io.observe(el);
   });
 
+  /* 제품 슬라이드: 손가락으로 넘기거나 화살표로 한 장씩 */
+  $$('[data-slider]').forEach((box) => {
+    const track = $('.slider__track', box), slides = [...track.children], dots = $$('.slider__dots i', box);
+    const prev = $('[data-prev]', box), next = $('[data-next]', box);
+    let cur = 0;
+    const go = (i) => slides[Math.max(0, Math.min(slides.length - 1, i))].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+    const so = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      cur = slides.indexOf(e.target);
+      dots.forEach((d, i) => d.classList.toggle('is-on', i === cur));
+      prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
+    }), { root: track, threshold: 0.6 });
+    slides.forEach((el) => so.observe(el));
+    prev.addEventListener('click', () => go(cur - 1));
+    next.addEventListener('click', () => go(cur + 1));
+  });
+
   /* 문의 폼: 종류 탭 */
   const form = $('#inquiry');
   const labels = { estimate: '견적 문의 보내기', sample: '샘플 신청 보내기', branch: '지사 모집 문의 보내기' };
@@ -48,6 +65,8 @@
       f.hidden = !on;
       $$('input, select, textarea', f).forEach((el) => { el.disabled = !on; });
     });
+    const region = $('label[for="fRegion"]', form);
+    if (region) region.textContent = region.dataset['label' + type[0].toUpperCase() + type.slice(1)] || region.textContent;
     $('[data-submit-label]', form).textContent = labels[type];
   };
   $$('.tabs button', form).forEach((b) => b.addEventListener('click', () => setType(b.dataset.type)));

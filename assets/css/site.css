@@ -462,3 +462,58 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; 
 :root { --edge: rgb(154 100 60 / .22); }
 .about__band, .calc, .facts, .form, .faq details, .links a, .feat, .colors img { border: 1px solid var(--edge); }
 .faq details[open] { border-color: rgb(154 100 60 / .5); }
+
+/* ---------- 고객 수정 요청 (2026-12-12) ---------- */
+/* 섹션 경계: 번갈아 바탕을 한 단계 짙게 하고 위아래에 가는 선 */
+.about, .cert, .est, .closing { background: var(--blush); border-block: 1px solid var(--edge); }
+.cert { background: var(--blush); }
+.about { padding-block: clamp(40px, 4vw + 16px, 72px); }
+.est { padding-block: clamp(40px, 4vw + 16px, 72px); }
+.story { padding-bottom: clamp(48px, 4vw + 24px, 88px); }
+.cta { padding-block: clamp(48px, 4vw + 24px, 80px); }
+.ftr__in { border-top-color: var(--edge); }
+
+/* 제품 슬라이드 */
+.sec-head { margin-bottom: clamp(20px, 3vw, 32px); }
+.products { padding-block: clamp(56px, 4vw + 36px, 96px); }
+.slider__track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: var(--r-panel); }
+.slider__track::-webkit-scrollbar { display: none; }
+.pcard { flex: 0 0 100%; scroll-snap-align: start; display: grid; gap: 20px; padding: clamp(20px, 3vw, 40px); background: var(--blush); border: 1px solid var(--edge); border-radius: var(--r-panel); }
+.pcard__visual { position: relative; justify-self: center; width: min(100%, 340px); padding: 0 12% 0 0; }
+.pcard__img { width: 100%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 14px 18px rgb(140 96 50 / .22)); }
+/* 돋보기: 같은 사진을 크게 키워 표면 결을 보여 준다 */
+.pcard__zoom { position: absolute; right: 0; top: -4%; width: 46%; aspect-ratio: 1; border-radius: 50%; border: 4px solid #fff; background-size: 460%; background-position: 50% 50%; box-shadow: 0 10px 24px -10px rgb(140 96 50 / .6); }
+.pcard__text { display: grid; gap: 14px; align-content: center; }
+.pcard__text h3 { font-size: clamp(1.375rem, 1.2rem + .8vw, 1.875rem); font-weight: 800; letter-spacing: -0.02em; }
+.grade { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.grade__name { padding: 5px 14px; border-radius: var(--r-btn); background: var(--accent); color: var(--on-accent); font-size: .875rem; font-weight: 700; }
+.grade__bar { display: inline-flex; gap: 4px; }
+.grade__bar i { width: 28px; height: 8px; border-radius: 4px; background: rgb(154 100 60 / .18); }
+.grade__bar i.is-on { background: var(--pink); }
+.pcard__spec { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding-top: 14px; border-top: 1px solid var(--edge); }
+.pcard__spec div { display: grid; gap: 2px; }
+.pcard__spec dt { font-size: .8125rem; color: var(--ink-3); }
+.pcard__spec dd { margin: 0; font-weight: 700; }
+.slider__nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; }
+.slider__btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--edge); border-radius: 50%; background: var(--card); color: var(--accent); font-size: 1.125rem; cursor: pointer; transition: transform .14s var(--ease-out), opacity .2s ease; }
+.slider__btn:active { transform: scale(.94); }
+.slider__btn[disabled] { opacity: .35; cursor: default; }
+.slider__dots { display: flex; gap: 6px; }
+.slider__dots i { width: 8px; height: 8px; border-radius: 50%; background: rgb(154 100 60 / .22); transition: background-color .2s ease, width .3s var(--ease-out); }
+.slider__dots i.is-on { width: 22px; border-radius: 4px; background: var(--accent); }
+.slider__note { margin-top: 12px; text-align: center; font-size: .8125rem; color: var(--ink-3); }
+@media (min-width: 768px) {
+  .pcard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 72px); padding-inline: clamp(32px, 6vw, 88px); }
+  .pcard__visual { justify-self: end; }
+}
+
+/* 성적서 위 합격 도장 */
+.paper { position: relative; }
+.stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-9deg); padding: .18em .5em; border: 3px double #d7262b; border-radius: 6px; color: #d7262b; background: rgb(255 255 255 / .72); font-size: clamp(.9375rem, 3.4cqi + .5rem, 1.25rem); font-weight: 800; letter-spacing: .12em; text-indent: .12em; white-space: nowrap; }
+.papers li { container-type: inline-size; }
+
+/* 하단 고정 바: 인스타·블로그 아이콘이 들어가므로 간격을 줄인다 */
+.dock { gap: 6px; }
+.dock__ico { flex: 0 0 46px; border-color: var(--edge); color: var(--accent); }
+.dock__sub { flex: 1 1 0; min-width: 0; font-size: .9375rem; }
+.dock__main { flex: 1.3 1 0; min-width: 0; }
