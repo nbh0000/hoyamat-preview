@@ -57,6 +57,9 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-form-type]');
     if (a) setType(a.dataset.formType);
+    /* 샘플 신청 버튼: 같은 폼으로 가고, 문의 내용이 비어 있으면 한 줄 채워 둔다 */
+    const m = e.target.closest('[data-msg]');
+    if (m) { setType('estimate'); if (!form.elements.message.value.trim()) form.elements.message.value = m.dataset.msg; }
   });
   setType('estimate');
 
