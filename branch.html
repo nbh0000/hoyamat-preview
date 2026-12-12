@@ -68,8 +68,7 @@
 <main id="main">
 <section class="page-top" id="top">
   <div class="wrap">
-    <p class="kicker">PARTNER</p>
-    <h1>호야매트 지사 모집</h1>
+    <p class="kicker">PARTNER</p>    <h1>호야매트 지사 모집</h1>
       </div>
 </section>
 
@@ -130,7 +129,7 @@
       <div class="hp" aria-hidden="true"><label>홈페이지<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="form__grid">
         <div class="field">
-          <label for="fName">이름 <em>필수</em></label>
+          <label for="fName">고객명 <em>필수</em></label>
           <input class="input" id="fName" name="name" type="text" autocomplete="name" required>
           <p class="field__error" data-err="name" role="alert"></p>
         </div>
@@ -141,7 +140,7 @@
         </div>
         <div class="field">
           <label for="fRegion">희망 지역</label>
-          <input class="input" id="fRegion" name="region" type="text" autocomplete="address-level2" placeholder="예: 경기 광명시">
+          <input class="input" id="fRegion" name="region" type="text" autocomplete="address-level2" placeholder="예: 경기도 광명시">
         </div>
         <div class="field">
           <label for="fEmail">이메일</label>
@@ -153,9 +152,9 @@
           <textarea class="input" id="fMsg" name="message" rows="4"></textarea>
         </div>
       </div>
-      <label class="agree"><input type="checkbox" name="agree" value="1" required><span>문의 응대를 위한 개인정보(이름, 연락처, 이메일) 수집에 동의합니다. 상담이 끝나면 1년 뒤 파기합니다.</span></label>
+      <label class="agree"><input type="checkbox" name="agree" value="1" required><span>문의 응대를 위한 개인정보(이름, 연락처, 이메일, 주소) 수집에 동의합니다. 상담이 끝나면 1년 뒤 파기합니다.</span></label>
       <p class="field__error" data-err="agree" role="alert"></p>
-      <button class="btn btn--accent btn--block" type="submit"><span data-submit-label>지사 모집 문의 보내기</span></button>
+      <button class="btn btn--accent btn--block" type="submit"><span data-submit-label data-estimate="견적 문의 보내기" data-sample="샘플 신청 보내기" data-branch="지사 모집 문의 보내기">지사 모집 문의 보내기</span></button>
       <p class="form__status" role="status" aria-live="polite"></p>
     </form>
   </div>
