@@ -372,7 +372,7 @@ input, select, textarea { font: inherit; font-size: 16px; color: inherit; }
 .contact__hours { margin-top: 16px; color: var(--ink-3); font-size: var(--fs-sm); }
 
 .form { background: var(--card); border-radius: var(--r-panel); padding: clamp(20px, 3vw, 32px); box-shadow: var(--shadow); container-type: inline-size; }
-.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin-bottom: 20px; border-radius: var(--r-btn); background: var(--blush); }
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; margin-bottom: 20px; border-radius: var(--r-btn); background: var(--blush); }
 .tabs button { min-height: 40px; border: 0; border-radius: var(--r-btn); background: none; font-weight: 600; font-size: .9063rem; color: var(--ink-3); cursor: pointer; white-space: nowrap; transition: background-color .2s ease, color .2s ease; }
 .tabs button[aria-selected="true"] { background: #fff; color: var(--accent-ink); box-shadow: var(--shadow-sm); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
