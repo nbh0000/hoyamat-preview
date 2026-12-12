@@ -525,17 +525,38 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; 
 .brand-ico--glyph { width: 20px; height: 20px; border-radius: 0; }
 .dock__sub, .btn--kakao { background: #fee500; }
 
-/* ABOUT + 제품소개 한 패널 */
-.about .about__band { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; padding: clamp(20px, 3vw, 40px); }
-.about .about__head, .about .feats, .about .about__products { grid-column: 1; grid-row: auto; }
-.about .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.about__products { display: grid; gap: 16px; padding-top: clamp(20px, 3vw, 32px); border-top: 1px solid var(--edge); scroll-margin-top: calc(var(--header-h) + 16px); }
-.about__sub { font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); }
-.about__products .slider { min-width: 0; }
-@media (min-width: 768px) { .about .feats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 1024px) {
-  .about .about__band { grid-template-columns: auto minmax(0, 1fr); column-gap: 40px; align-items: center; }
-  .about .about__head { grid-column: 1; grid-row: 1; }
-  .about .feats { grid-column: 2; grid-row: 1; }
-  .about .about__products { grid-column: 1 / -1; }
-}
+/* ABOUT 과 제품소개는 한 섹션: 같은 바탕 안에 패널 두 개가 위아래로 놓인다 */
+.about__products { margin-top: clamp(32px, 4vw, 56px); scroll-margin-top: calc(var(--header-h) + 16px); }
+.about .pcard { background: var(--card); }
+
+/* 제품 사진: 흰 바탕이 카드에 녹아들게 하고 그림자는 뺀다 */
+.pcard__img { mix-blend-mode: multiply; filter: none; }
+
+/* 시공후기: 사진만 */
+.rv__photo { margin-bottom: 0; }
+
+/* 오른쪽 아래 작은 바로가기 */
+.fab { position: fixed; z-index: 29; right: max(12px, env(safe-area-inset-right)); bottom: calc(84px + env(safe-area-inset-bottom)); display: grid; gap: 8px; transition: opacity .25s ease, transform .35s var(--ease-out); }
+.fab a { width: 34px; height: 34px; display: block; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 14px -6px rgb(58 44 31 / .5); transition: transform .14s var(--ease-out); }
+.fab a:active { transform: scale(.92); }
+.fab img { width: 100%; height: 100%; object-fit: cover; }
+.fab.is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+@media (min-width: 768px) { .fab { bottom: 24px; right: 24px; } .fab a { width: 38px; height: 38px; } }
+@media (orientation: landscape) and (max-height: 500px) { .fab { bottom: 12px; grid-auto-flow: column; } }
+
+/* 하단 고정 바: 같은 크기 세 칸 */
+.dock { gap: 0; padding: 0 max(0px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(0px, env(safe-area-inset-left)); background: var(--accent); box-shadow: 0 -6px 16px -10px rgb(58 44 31 / .5); }
+.dock a { flex: 1 1 0; min-width: 0; min-height: 56px; gap: 8px; border-radius: 0; color: var(--on-accent); font-size: .9375rem; font-weight: 700; }
+.dock a + a { box-shadow: inset 1px 0 0 rgb(255 255 255 / .22); }
+.dock a i { font-size: 1.25rem; }
+.dock a:active { transform: none; background: var(--accent-ink); }
+
+/* 지사 모집 화면 */
+.page-top { padding: calc(var(--header-h) + clamp(40px, 6vw, 80px)) 0 clamp(36px, 5vw, 64px); background: var(--blush); border-bottom: 1px solid var(--edge); }
+.page-top h1 { font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem); font-weight: 800; letter-spacing: -0.02em; }
+.branch__in { display: grid; gap: clamp(28px, 4vw, 48px); }
+.branch__body { display: grid; gap: .9em; max-width: 40em; color: var(--ink-2); font-size: var(--fs-lead); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.steps li { display: grid; gap: 6px; align-content: start; padding: 20px 16px; background: var(--card); border: 1px solid var(--edge); border-radius: var(--r-card); }
+.steps__n { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: .875rem; margin-bottom: 4px; }
+.steps p { font-size: .875rem; color: var(--ink-3); }

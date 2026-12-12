@@ -75,7 +75,7 @@
     const a = e.target.closest('[data-form-type]');
     if (a) setType(a.dataset.formType);
   });
-  setType('estimate');
+  setType(form.elements.type.value || 'estimate');
 
   /* 문의 보내기 */
   const status = $('.form__status', form);
@@ -167,7 +167,8 @@
   const dock = $('#dock');
   if (dock) {
     let covered = false, typing = false;
-    const apply = () => { const hide = covered || typing; dock.classList.toggle('is-hidden', hide); dock.inert = hide; };
+    const fab = $('#fab');
+    const apply = () => { const hide = covered || typing; dock.classList.toggle('is-hidden', hide); dock.inert = hide; fab?.classList.toggle('is-hidden', typing); };
     new IntersectionObserver(([e]) => { covered = e.isIntersecting; apply(); }, { rootMargin: '0px 0px -80px 0px' }).observe($('.closing'));
     document.addEventListener('focusin', (e) => { typing = !!e.target.closest('input, textarea, select'); apply(); });
     document.addEventListener('focusout', () => { typing = false; apply(); });
