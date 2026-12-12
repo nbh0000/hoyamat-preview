@@ -560,3 +560,10 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; 
 .steps li { display: grid; gap: 6px; align-content: start; padding: 20px 16px; background: var(--card); border: 1px solid var(--edge); border-radius: var(--r-card); }
 .steps__n { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: .875rem; margin-bottom: 4px; }
 .steps p { font-size: .875rem; color: var(--ink-3); }
+
+/* 섹션 바탕을 하나씩 번갈아: 스토리(밝게) → ABOUT·제품(크림) → 인증서(밝게) → 후기(크림) → 견적(밝게) → 질문(크림) → 마무리 띠(밝게) → 문의(크림) */
+.cert, .est { background: var(--bg); border-block: 0; }
+.reviews, .faq { background: var(--blush); border-block: 1px solid var(--edge); }
+.cert { padding-block: clamp(56px, 4vw + 32px, 96px); }
+.reviews, .faq { padding-block: clamp(56px, 4vw + 32px, 96px); }
+.est { padding-block: clamp(56px, 4vw + 32px, 96px); }
