@@ -240,9 +240,10 @@ input, select, textarea { font: inherit; font-size: 16px; color: inherit; }
 @media (min-width: 1024px) {
   .about__band { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px 48px; }
   .about__text { padding-left: 8px; }
-  .feat { grid-template-columns: auto minmax(0, 1fr); justify-items: start; text-align: left; column-gap: 14px; row-gap: 4px; padding: 20px; }
+  .feat { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; text-align: left; column-gap: 14px; row-gap: 4px; padding: 20px; }
   .feat > i { grid-row: 1 / span 2; align-self: start; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--blush); font-size: 1.375rem; margin: 0; }
   .feat p { grid-column: 2; }
+  .feat h3:last-child { grid-row: 1 / span 2; align-self: center; }
 }
 
 /* ---------- 왼쪽 제목 + 오른쪽 내용으로 된 줄 섹션 (색상, 인증서, 후기, 질문) ---------- */
