@@ -36,43 +36,6 @@
     io.observe(el);
   });
 
-  /* 인증서 레일: 화살표와 진행 막대 */
-  $$('[data-rail]').forEach((rail) => {
-    const sec = rail.closest('section');
-    const bar = $('.rail-bar span', sec);
-    const prev = $('[data-rail-prev]', sec);
-    const next = $('[data-rail-next]', sec);
-    const step = () => (rail.firstElementChild?.getBoundingClientRect().width || 240) + 24;
-    const sync = () => {
-      const max = rail.scrollWidth - rail.clientWidth;
-      const shown = rail.clientWidth / rail.scrollWidth;
-      const p = max > 0 ? shown + (1 - shown) * (rail.scrollLeft / max) : 1;
-      bar?.style.setProperty('--p', p.toFixed(3));
-      if (prev) prev.disabled = rail.scrollLeft < 4;
-      if (next) next.disabled = rail.scrollLeft > max - 4;
-    };
-    prev?.addEventListener('click', () => rail.scrollBy({ left: -step() * 2, behavior: 'smooth' }));
-    next?.addEventListener('click', () => rail.scrollBy({ left: step() * 2, behavior: 'smooth' }));
-    rail.addEventListener('scroll', sync, { passive: true });
-    addEventListener('resize', sync);
-    sync();
-  });
-
-  /* 제품 색상 고르기 */
-  const pvImg = $('#pvImg');
-  const pvName = $('#pvName');
-  $$('.swatch').forEach((btn) => btn.addEventListener('click', () => {
-    if (btn.classList.contains('is-on')) return;
-    $$('.swatch').forEach((b) => { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
-    pvImg.classList.add('is-swap');
-    const pre = new Image();
-    pre.onload = pre.onerror = () => {
-      pvImg.src = btn.dataset.img; pvImg.alt = btn.dataset.name; pvName.textContent = btn.dataset.name;
-      pvImg.classList.remove('is-swap');
-    };
-    pre.src = btn.dataset.img;
-  }));
-
   /* 문의 폼: 종류 탭 */
   const form = $('#inquiry');
   const labels = { estimate: '견적 문의 보내기', sample: '샘플 신청 보내기', branch: '지사 모집 문의 보내기' };
@@ -131,20 +94,20 @@
   });
 
   /* 예상 견적: 면적(평) → 필요한 매트 장수 */
-  /* 모바일에서 긴 브랜드 이야기를 접었다 편다 */
+  /* 긴 브랜드 이야기는 처음 두 문단만 보이고 버튼으로 편다 */
   const more = $('#storyMore'), body = $('#storyBody');
   if (more && body) {
     body.classList.add('is-clamped');
     more.addEventListener('click', () => {
       const open = body.classList.toggle('is-clamped') === false;
       more.setAttribute('aria-expanded', String(open));
-      $('span', more).textContent = open ? '접기' : '이야기 이어 읽기';
+      $('span', more).textContent = open ? '접기' : '브랜드 이야기 보기';
     });
   }
 
   const calc = $('#calc');
   if (calc) {
-    const area = $('#calcArea'), range = $('#calcRange'), qty = $('#calcQty'), m2El = $('#calcAreaM2'), price = $('#calcPrice');
+    const area = $('#calcArea'), qty = $('#calcQty'), m2El = $('#calcAreaM2'), price = $('#calcPrice');
     const mat = (parseFloat(calc.dataset.mat) || 1.2) ** 2;
     const loss = (parseFloat(calc.dataset.loss) || 0) / 100;
     const prices = JSON.parse(calc.dataset.prices || '[]');
@@ -156,20 +119,19 @@
       const m2 = py * 3.3058;
       const n = py > 0 ? Math.ceil(m2 * (1 + loss) / mat) : 0;
       qty.textContent = n;
-      m2El.textContent = py > 0 ? `약 ${m2.toFixed(1)}㎡` : '';
+      m2El.textContent = py > 0 ? `(${m2.toFixed(1)}㎡)` : '';
       const unit = prices[+(picked()?.value || 0)] || 0;
       const total = n * unit + Math.round(py * install);
       price.hidden = !(unit > 0 && n > 0);
       if (!price.hidden) price.textContent = `예상 금액 약 ${won(total)}`;
       return { py, n };
     };
-    area.addEventListener('input', () => { range.value = area.value; run(); });
-    range.addEventListener('input', () => { area.value = range.value; run(); });
+    area.addEventListener('input', run);
     /* 평수 바로 고르기 */
     const quick = $$('[data-area]', calc);
     const mark = () => quick.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.area === +area.value)));
-    quick.forEach((b) => b.addEventListener('click', () => { area.value = range.value = b.dataset.area; run(); mark(); }));
-    area.addEventListener('input', mark); range.addEventListener('input', mark); mark();
+    quick.forEach((b) => b.addEventListener('click', () => { area.value = b.dataset.area; run(); mark(); }));
+    area.addEventListener('input', mark); mark();
     calc.addEventListener('change', run);
     calc.addEventListener('submit', (e) => e.preventDefault());
     $('#calcSend').addEventListener('click', () => {
