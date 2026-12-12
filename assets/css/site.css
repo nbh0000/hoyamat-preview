@@ -231,19 +231,29 @@ input, select, textarea { font: inherit; font-size: 16px; color: inherit; }
 .feat > i { font-size: 1.75rem; color: var(--accent); margin-bottom: 2px; }
 .feat h3 { font-size: .9375rem; }
 .feat p { font-size: .8125rem; line-height: 1.5; color: var(--ink-3); }
+/* 작게: 사진은 손바닥만 하게, 네 항목은 2×2로 옆에 붙인다 */
+.feat { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; text-align: left; column-gap: 12px; row-gap: 2px; padding: 12px 14px; }
+.feat > i { grid-row: 1 / span 2; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--blush); font-size: 1.1875rem; margin: 0; }
+.feat p { grid-column: 2; }
+.feat h3:last-child { grid-row: 1 / span 2; align-self: center; }
+@media (max-width: 639.98px) {
+  .about__band { grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 16px; padding: 18px; }
+  .about__photo { aspect-ratio: 1; grid-row: 1; }
+  .about__text { grid-column: 2; }
+  .feats { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .feat { padding: 10px; column-gap: 8px; }
+  .feat > i { width: 32px; height: 32px; font-size: 1rem; }
+  .feat h3 { font-size: .8125rem; }
+}
 @media (min-width: 640px) {
-  .about__band { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: clamp(24px, 3vw, 40px); }
-  .about__photo { aspect-ratio: 16 / 9; }
-  .feats { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .feat { padding: 22px 16px; }
+  .about__band { grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 20px 28px; padding: 24px 28px; }
+  .about__photo { aspect-ratio: 4 / 3; grid-row: 1; grid-column: 1; }
+  .about__text { grid-column: 2; }
+  .feats { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 }
 @media (min-width: 1024px) {
-  .about__band { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px 48px; }
-  .about__text { padding-left: 8px; }
-  .feat { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; text-align: left; column-gap: 14px; row-gap: 4px; padding: 20px; }
-  .feat > i { grid-row: 1 / span 2; align-self: start; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--blush); font-size: 1.375rem; margin: 0; }
-  .feat p { grid-column: 2; }
-  .feat h3:last-child { grid-row: 1 / span 2; align-self: center; }
+  .about__band { grid-template-columns: 220px auto minmax(0, 1fr); gap: 36px; padding: 24px 32px; }
+  .feats { grid-column: 3; grid-row: 1; grid-template-columns: 1fr 1fr; }
 }
 
 /* ---------- 왼쪽 제목 + 오른쪽 내용으로 된 줄 섹션 (색상, 인증서, 후기, 질문) ---------- */
@@ -447,3 +457,8 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; 
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
   @keyframes hero-in { from { transform: scale(1.05); } }
 }
+
+/* 패널 테두리: 크림 바탕에서 흰 패널이 묻히지 않게 갈색 선을 한 겹 */
+:root { --edge: rgb(154 100 60 / .22); }
+.about__band, .calc, .facts, .form, .faq details, .links a, .feat, .colors img { border: 1px solid var(--edge); }
+.faq details[open] { border-color: rgb(154 100 60 / .5); }
