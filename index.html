@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
-<link rel="stylesheet" href="assets/css/site.css?v=1797063592">
+<link rel="stylesheet" href="assets/css/site.css?v=1797064003">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"호야매트","description":"슬개골 수술을 겪은 반려견 호야를 생각하며 만든 반려동물 논슬립 TPU 매트. 집 구조에 맞춰 재단해 시공합니다.","address":"경기도 광명시 기아로 166, 1층(소하동)","sameAs":["https://www.instagram.com/hoya_mat","https://m.blog.naver.com/hoya_mat","http://pf.kakao.com/_xozmxmX"]}</script>
 <script>(() => { const f = window.fetch; window.fetch = (u, o) => String(u).includes('api/inquiry.php')
   ? Promise.resolve(new Response(JSON.stringify({ ok: true, message: '미리보기 화면이라 실제로 접수되지는 않습니다.' }), { headers: { 'Content-Type': 'application/json' } }))
@@ -113,15 +113,13 @@
   </div>
 </section>
 
-<!-- 2. ABOUT: 제품 사진 + 특징 카드 -->
+<!-- 2 + 4. ABOUT 과 제품소개를 한 패널로: 위에 네 가지 특징, 아래에 제품 슬라이드 -->
 <section class="about" id="about">
   <div class="wrap">
     <div class="about__band reveal">
-      <div class="about__text">
+      <div class="about__head">
         <h2>ABOUT 호야매트</h2>
-                <a class="btn btn--line btn--sm" href="#products">제품 보기<i class="ph ph-caret-right" aria-hidden="true"></i></a>
-      </div>
-      <figure class="about__photo"><img src="assets/img/stack.webp?v=1797057811" alt="겹쳐 놓은 호야매트" width="1280" height="960" loading="lazy"></figure>
+              </div>
       <ul class="feats">
                 <li class="feat">
           <i class="ph ph-paw-print" aria-hidden="true"></i>
@@ -140,109 +138,103 @@
           <h3>꼼꼼한 맞춤 시공</h3>
                   </li>
               </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 4. 제품소개: 한 장씩 넘겨 보는 슬라이드. 동그라미 안은 표면을 확대한 모습 -->
-<section class="section products" id="products">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>호야매트 제품소개</h2>
-          </div>
-    <div class="slider reveal" data-slider>
-      <div class="slider__track" tabindex="0" aria-label="제품 목록, 좌우로 넘겨 봅니다">
-                <article class="pcard">
-          <div class="pcard__visual">
-            <img class="pcard__img" src="assets/img/mat-toddle-white.webp?v=1797014346" alt="토들 화이트" width="900" height="900" loading="lazy">
-            <span class="pcard__zoom" style="background-image:url('assets/img/mat-toddle-white.webp?v=1797014346')" aria-hidden="true"></span>
-          </div>
-          <div class="pcard__text">
-            <h3>토들 화이트</h3>
-                        <div class="grade">
-              <span class="grade__name">논슬립 프리미엄</span>
-              <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 3단계"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>            </div>
-                        <dl class="pcard__spec num">
-              <div><dt>규격</dt><dd>1200 × 1200</dd></div>              <div><dt>두께</dt><dd>1.4T / 2.2T</dd></div>            </dl>
-          </div>
-        </article>
-                <article class="pcard">
-          <div class="pcard__visual">
-            <img class="pcard__img" src="assets/img/mat-toddle-ivory.webp?v=1797014346" alt="토들 아이보리" width="900" height="900" loading="lazy">
-            <span class="pcard__zoom" style="background-image:url('assets/img/mat-toddle-ivory.webp?v=1797014346')" aria-hidden="true"></span>
-          </div>
-          <div class="pcard__text">
-            <h3>토들 아이보리</h3>
-                        <div class="grade">
-              <span class="grade__name">논슬립 프리미엄</span>
-              <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 3단계"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>            </div>
-                        <dl class="pcard__spec num">
-              <div><dt>규격</dt><dd>1200 × 1200</dd></div>              <div><dt>두께</dt><dd>1.4T / 2.2T</dd></div>            </dl>
-          </div>
-        </article>
-                <article class="pcard">
-          <div class="pcard__visual">
-            <img class="pcard__img" src="assets/img/mat-soft-brown.webp?v=1797014347" alt="소프트 브라운" width="900" height="900" loading="lazy">
-            <span class="pcard__zoom" style="background-image:url('assets/img/mat-soft-brown.webp?v=1797014347')" aria-hidden="true"></span>
-          </div>
-          <div class="pcard__text">
-            <h3>소프트 브라운</h3>
-                        <div class="grade">
-              <span class="grade__name">논슬립 플러스</span>
-              <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 2단계"><i class="is-on"></i><i class="is-on"></i><i></i></span>            </div>
-                        <dl class="pcard__spec num">
-              <div><dt>규격</dt><dd>1200 × 1200</dd></div>              <div><dt>두께</dt><dd>1.4T / 2.2T</dd></div>            </dl>
-          </div>
-        </article>
-                <article class="pcard">
-          <div class="pcard__visual">
-            <img class="pcard__img" src="assets/img/mat-pure-gray.webp?v=1797014347" alt="퓨어 그레이" width="900" height="900" loading="lazy">
-            <span class="pcard__zoom" style="background-image:url('assets/img/mat-pure-gray.webp?v=1797014347')" aria-hidden="true"></span>
-          </div>
-          <div class="pcard__text">
-            <h3>퓨어 그레이</h3>
-                        <div class="grade">
-              <span class="grade__name">논슬립 프리미엄</span>
-              <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 3단계"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>            </div>
-                        <dl class="pcard__spec num">
-              <div><dt>규격</dt><dd>1200 × 1200</dd></div>              <div><dt>두께</dt><dd>1.4T / 2.2T</dd></div>            </dl>
-          </div>
-        </article>
-                <article class="pcard">
-          <div class="pcard__visual">
-            <img class="pcard__img" src="assets/img/mat-snow-grain.webp?v=1797014347" alt="스노우그레인" width="900" height="900" loading="lazy">
-            <span class="pcard__zoom" style="background-image:url('assets/img/mat-snow-grain.webp?v=1797014347')" aria-hidden="true"></span>
-          </div>
-          <div class="pcard__text">
-            <h3>스노우그레인</h3>
-                        <div class="grade">
-              <span class="grade__name">논슬립 베이직</span>
-              <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 1단계"><i class="is-on"></i><i></i><i></i></span>            </div>
-                        <dl class="pcard__spec num">
-              <div><dt>규격</dt><dd>1200 × 1200</dd></div>              <div><dt>두께</dt><dd>1.4T / 2.2T</dd></div>            </dl>
-          </div>
-        </article>
-                <article class="pcard">
-          <div class="pcard__visual">
-            <img class="pcard__img" src="assets/img/mat-white-marble.webp?v=1797014347" alt="화이트 마블" width="900" height="900" loading="lazy">
-            <span class="pcard__zoom" style="background-image:url('assets/img/mat-white-marble.webp?v=1797014347')" aria-hidden="true"></span>
-          </div>
-          <div class="pcard__text">
-            <h3>화이트 마블</h3>
-                        <div class="grade">
-              <span class="grade__name">논슬립 베이직</span>
-              <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 1단계"><i class="is-on"></i><i></i><i></i></span>            </div>
-                        <dl class="pcard__spec num">
-              <div><dt>규격</dt><dd>1200 × 1200</dd></div>              <div><dt>두께</dt><dd>1.4T / 2.2T</dd></div>            </dl>
-          </div>
-        </article>
+      <div class="about__products" id="products">
+        <h2 class="about__sub">호야매트 제품소개</h2>
+            <div class="slider" data-slider>
+          <div class="slider__track" tabindex="0" aria-label="제품 목록, 좌우로 넘겨 봅니다">
+                        <article class="pcard">
+              <div class="pcard__visual">
+                <img class="pcard__img" src="assets/img/mat-toddle-white.webp?v=1797014346" alt="토들 화이트" width="900" height="900" loading="lazy">
+                <span class="pcard__zoom" style="background-image:url('assets/img/mat-toddle-white.webp?v=1797014346')" aria-hidden="true"></span>
               </div>
-      <div class="slider__nav">
-        <button type="button" class="slider__btn" data-prev aria-label="이전 제품"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
-        <div class="slider__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i></div>
-        <button type="button" class="slider__btn" data-next aria-label="다음 제품"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+              <div class="pcard__text">
+                <h3>토들 화이트</h3>
+                                <div class="grade">
+                  <span class="grade__name">논슬립 프리미엄</span>
+                  <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 3단계"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>                </div>
+                                <dl class="pcard__spec num">
+                  <div><dt>규격</dt><dd>1200 × 1200</dd></div>                  <div><dt>두께</dt><dd>1.4T / 2.2T</dd></div>                </dl>
+              </div>
+            </article>
+                        <article class="pcard">
+              <div class="pcard__visual">
+                <img class="pcard__img" src="assets/img/mat-toddle-ivory.webp?v=1797014346" alt="토들 아이보리" width="900" height="900" loading="lazy">
+                <span class="pcard__zoom" style="background-image:url('assets/img/mat-toddle-ivory.webp?v=1797014346')" aria-hidden="true"></span>
+              </div>
+              <div class="pcard__text">
+                <h3>토들 아이보리</h3>
+                                <div class="grade">
+                  <span class="grade__name">논슬립 프리미엄</span>
+                  <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 3단계"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>                </div>
+                                <dl class="pcard__spec num">
+                  <div><dt>규격</dt><dd>1200 × 1200</dd></div>                  <div><dt>두께</dt><dd>1.4T / 2.2T</dd></div>                </dl>
+              </div>
+            </article>
+                        <article class="pcard">
+              <div class="pcard__visual">
+                <img class="pcard__img" src="assets/img/mat-soft-brown.webp?v=1797014347" alt="소프트 브라운" width="900" height="900" loading="lazy">
+                <span class="pcard__zoom" style="background-image:url('assets/img/mat-soft-brown.webp?v=1797014347')" aria-hidden="true"></span>
+              </div>
+              <div class="pcard__text">
+                <h3>소프트 브라운</h3>
+                                <div class="grade">
+                  <span class="grade__name">논슬립 플러스</span>
+                  <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 2단계"><i class="is-on"></i><i class="is-on"></i><i></i></span>                </div>
+                                <dl class="pcard__spec num">
+                  <div><dt>규격</dt><dd>1200 × 1200</dd></div>                  <div><dt>두께</dt><dd>1.4T / 2.2T</dd></div>                </dl>
+              </div>
+            </article>
+                        <article class="pcard">
+              <div class="pcard__visual">
+                <img class="pcard__img" src="assets/img/mat-pure-gray.webp?v=1797014347" alt="퓨어 그레이" width="900" height="900" loading="lazy">
+                <span class="pcard__zoom" style="background-image:url('assets/img/mat-pure-gray.webp?v=1797014347')" aria-hidden="true"></span>
+              </div>
+              <div class="pcard__text">
+                <h3>퓨어 그레이</h3>
+                                <div class="grade">
+                  <span class="grade__name">논슬립 프리미엄</span>
+                  <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 3단계"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>                </div>
+                                <dl class="pcard__spec num">
+                  <div><dt>규격</dt><dd>1200 × 1200</dd></div>                  <div><dt>두께</dt><dd>1.4T / 2.2T</dd></div>                </dl>
+              </div>
+            </article>
+                        <article class="pcard">
+              <div class="pcard__visual">
+                <img class="pcard__img" src="assets/img/mat-snow-grain.webp?v=1797014347" alt="스노우그레인" width="900" height="900" loading="lazy">
+                <span class="pcard__zoom" style="background-image:url('assets/img/mat-snow-grain.webp?v=1797014347')" aria-hidden="true"></span>
+              </div>
+              <div class="pcard__text">
+                <h3>스노우그레인</h3>
+                                <div class="grade">
+                  <span class="grade__name">논슬립 베이직</span>
+                  <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 1단계"><i class="is-on"></i><i></i><i></i></span>                </div>
+                                <dl class="pcard__spec num">
+                  <div><dt>규격</dt><dd>1200 × 1200</dd></div>                  <div><dt>두께</dt><dd>1.4T / 2.2T</dd></div>                </dl>
+              </div>
+            </article>
+                        <article class="pcard">
+              <div class="pcard__visual">
+                <img class="pcard__img" src="assets/img/mat-white-marble.webp?v=1797014347" alt="화이트 마블" width="900" height="900" loading="lazy">
+                <span class="pcard__zoom" style="background-image:url('assets/img/mat-white-marble.webp?v=1797014347')" aria-hidden="true"></span>
+              </div>
+              <div class="pcard__text">
+                <h3>화이트 마블</h3>
+                                <div class="grade">
+                  <span class="grade__name">논슬립 베이직</span>
+                  <span class="grade__bar" role="img" aria-label="논슬립 강도 3단계 중 1단계"><i class="is-on"></i><i></i><i></i></span>                </div>
+                                <dl class="pcard__spec num">
+                  <div><dt>규격</dt><dd>1200 × 1200</dd></div>                  <div><dt>두께</dt><dd>1.4T / 2.2T</dd></div>                </dl>
+              </div>
+            </article>
+                      </div>
+          <div class="slider__nav">
+            <button type="button" class="slider__btn" data-prev aria-label="이전 제품"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+            <div class="slider__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i></div>
+            <button type="button" class="slider__btn" data-next aria-label="다음 제품"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+          </div>
+          <p class="slider__note">논슬립 강도는 프리미엄 &gt; 플러스 &gt; 베이직 순서입니다.</p>        </div>
       </div>
-      <p class="slider__note">논슬립 강도는 프리미엄 &gt; 플러스 &gt; 베이직 순서입니다.</p>    </div>
+    </div>
   </div>
 </section>
 

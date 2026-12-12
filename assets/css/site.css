@@ -524,3 +524,18 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; 
 .dock__ico .brand-ico { width: 26px; height: 26px; }
 .brand-ico--glyph { width: 20px; height: 20px; border-radius: 0; }
 .dock__sub, .btn--kakao { background: #fee500; }
+
+/* ABOUT + 제품소개 한 패널 */
+.about .about__band { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; padding: clamp(20px, 3vw, 40px); }
+.about .about__head, .about .feats, .about .about__products { grid-column: 1; grid-row: auto; }
+.about .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.about__products { display: grid; gap: 16px; padding-top: clamp(20px, 3vw, 32px); border-top: 1px solid var(--edge); scroll-margin-top: calc(var(--header-h) + 16px); }
+.about__sub { font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); }
+.about__products .slider { min-width: 0; }
+@media (min-width: 768px) { .about .feats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .about .about__band { grid-template-columns: auto minmax(0, 1fr); column-gap: 40px; align-items: center; }
+  .about .about__head { grid-column: 1; grid-row: 1; }
+  .about .feats { grid-column: 2; grid-row: 1; }
+  .about .about__products { grid-column: 1 / -1; }
+}
