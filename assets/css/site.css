@@ -250,7 +250,7 @@ input, select, textarea { font: inherit; font-size: 16px; color: inherit; }
 @media (min-width: 900px) { .row { grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: center; } }
 
 /* 4. 색상 견본 */
-.products { padding-top: clamp(60px, 5vw + 12px, 96px); }
+.cert { margin-top: clamp(48px, 4vw + 16px, 80px); }
 .colors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
 .colors li { display: grid; gap: 8px; text-align: center; }
 .colors img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: var(--r-card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); background: #fff; }
